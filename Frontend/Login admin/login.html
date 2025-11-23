@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Gallery Management</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="login-responsive.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <div class="login-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+                </svg>
+            </div>
+            <h1>Admin Login</h1>
+            <p>Access Gallery Management System</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" class="form-input" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-field">
+                    <input type="password" id="password" name="password" class="form-input" required autocomplete="current-password">
+                    <button type="button" class="password-toggle" id="passwordToggle">
+                        🔒
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                <span class="loading-spinner" id="loadingSpinner"></span>
+                <span id="btnText">Sign In</span>
+            </button>
+        </form>
+
+        <div class="footer-text">
+            &copy; 2024 SMKN 4 Bogor - Gallery Management System
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

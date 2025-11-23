@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draft Gallery - SMKN 4 Bogor</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="draft-responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                SMKN 4 BOGOR ADMIN
+            </div>                       
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>Menu Admin</h3>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="admin.html">Gallery Management</a></li>
+                <li><a href="draft.html" class="active">Draft</a></li>
+                 <li><a href="#" class="users" onclick="goToGallery(event)">Users</a></li>                       
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Content Header -->
+            <div class="content-header">
+                <div>
+                    <h1 class="page-title">Draft Gallery</h1>
+                    <p>Kelola gallery yang masih dalam status draft</p>
+                </div>
+            </div>
+
+            <!-- Alert Messages -->
+            <div id="alertContainer"></div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="draftCount">0</h3>
+                    <p>Total Draft</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="publishedCount">0</h3>
+                    <p>Published</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalCount">0</h3>
+                    <p>Total Items</p>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <div class="search-container">
+                    <input type="text" class="search-box" placeholder="Cari draft..." id="searchBox">
+                </div>
+                <button class="btn btn-success" onclick="publishSelected()" id="publishBtn" style="display:none;">
+                    📢 Publish Selected
+                </button>
+            </div>
+
+            <!-- Loading indicator -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Loading...</p>
+            </div>
+
+            <!-- Draft Table -->
+            <div class="gallery-table">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll"></th>
+                            <th>Preview</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="draftTableBody">
+                        <!-- Table rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" style="display: none; text-align: center; padding: 3rem; background: #fff; border-radius: 10px; margin-top: 2rem;">
+                <div style="font-size: 4rem; color: #ddd; margin-bottom: 1rem;">📝</div>
+                <h3 style="color: #666; margin-bottom: 0.5rem;">Tidak Ada Draft</h3>
+                <p style="color: #999;">Semua item sudah dipublish</p>
+                <a href="admin.html" class="btn btn-primary" style="margin-top: 1rem;">
+                    Kembali ke Gallery
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <script src="draft.js"></script>
+</body>
+</html>

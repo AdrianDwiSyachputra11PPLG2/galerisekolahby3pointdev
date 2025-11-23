@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Gallery - SMKN 4 Bogor</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="admin-responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                SMKN 4 BOGOR ADMIN
+            </div>                       
+    </header>
+
+    <!-- Main Layout -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>Menu Admin</h3>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="#" class="active">Gallery Management</a></li>
+                <li><a href="draft.html">Draft</a></li>
+                <li><a href="#" class="users" onclick="goToGallery(event)">Users</a></li>                
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Content Header -->
+            <div class="content-header">
+                <div>
+                    <h1 class="page-title">Gallery Management</h1>
+                    <p>Kelola foto dan dokumentasi kegiatan sekolah</p>
+                </div>
+            </div>
+
+            <!-- Alert Messages -->
+            <div id="alertContainer"></div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalItems">0</h3>
+                    <p>Total Gallery Items</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="publishedItems">0</h3>
+                    <p>Published</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="draftItems">0</h3>
+                    <p>Draft</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="categoryCount">0</h3>
+                    <p>Categories</p>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <div class="search-container">
+                    <input type="text" class="search-box" placeholder="Cari gallery item..." id="searchBox">
+                </div>
+                <button class="btn btn-primary" onclick="openModal('add')">
+                    Tambah Item Baru
+                </button>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <div class="filter-tab active" data-category="all">Semua (<span id="countAll">0</span>)</div>
+                <div class="filter-tab" data-category="pembelajaran">Pembelajaran (<span id="countPembelajaran">0</span>)</div>
+                <div class="filter-tab" data-category="ekstrakurikuler">Ekstrakurikuler (<span id="countEkstrakurikuler">0</span>)</div>
+                <div class="filter-tab" data-category="prestasi">Prestasi (<span id="countPrestasi">0</span>)</div>
+                <div class="filter-tab" data-category="fasilitas">Fasilitas (<span id="countFasilitas">0</span>)</div>
+                <div class="filter-tab" data-category="kegiatan">Kegiatan (<span id="countKegiatan">0</span>)</div>
+            </div>
+
+            <!-- Loading indicator -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Loading...</p>
+            </div>
+
+            <!-- Gallery Table -->
+            <div class="gallery-table">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Preview</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="galleryTableBody">
+                        <!-- Table rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" style="display: none; text-align: center; padding: 3rem; background: #fff; border-radius: 10px; margin-top: 2rem;">
+                <div style="font-size: 4rem; color: #ddd; margin-bottom: 1rem;">📷</div>
+                <h3 style="color: #666; margin-bottom: 0.5rem;">Belum Ada Item Gallery</h3>
+                <p style="color: #999;">Tambahkan item gallery pertama Anda</p>
+                <button class="btn btn-primary" onclick="openModal('add')" style="margin-top: 1rem;">
+                    Tambah Item Baru
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Tambah Item Gallery</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="itemForm" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="itemTitle">Judul *</label>
+                        <input type="text" id="itemTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemCategory">Kategori *</label>
+                        <select id="itemCategory" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="pembelajaran">📚 Pembelajaran</option>
+                            <option value="ekstrakurikuler">🎯 Ekstrakurikuler</option>
+                            <option value="prestasi">🏆 Prestasi</option>
+                            <option value="fasilitas">🏢 Fasilitas</option>
+                            <option value="kegiatan">🎉 Kegiatan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemDate">Tanggal *</label>
+                        <input type="date" id="itemDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemStatus">Status *</label>
+                        <select id="itemStatus" required>
+                            <option value="published">Published</option>
+                            <option value="draft">Draft</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="itemDescription">Deskripsi *</label>
+                        <textarea id="itemDescription" required placeholder="Masukkan deskripsi kegiatan..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Upload Foto</label>
+                        <div class="file-upload" onclick="document.getElementById('itemPhoto').click()">
+                            <p>📷 Klik untuk upload foto</p>
+                            <p><small>Format: JPG, PNG, max 5MB</small></p>
+                            <input type="file" id="itemPhoto" accept="image/*">
+                        </div>
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+                    <button type="button" class="btn btn-danger" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-success" id="submitBtn">💾 Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

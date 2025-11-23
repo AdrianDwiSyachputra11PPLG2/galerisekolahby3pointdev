@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - SMKN 4 BOGOR</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="gallery.css">
+    <link rel="stylesheet" href="gallery-responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="logo-text">SMKN 4 BOGOR</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="../guru.html">Halaman Guru</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link admin-btn" href="../Login admin/login.html">
+                            <i class="fas fa-user-shield me-1"></i>Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content text-center text-white">
+                <p class="hero-subtitle">Gallery</p>
+                <h1 class="hero-title">SMKN 4 BOGOR</h1>
+                <button class="btn btn-warning btn-lg hero-btn">
+                    <i class="fas fa-images me-2"></i>
+                    LIHAT GALLERY
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Dokumentasi Kegiatan</h2>
+                <p class="section-subtitle">Kumpulan foto dan dokumentasi kegiatan SMKN 4 Bogor</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons mb-5">
+                <button class="btn btn-filter active" data-filter="all">
+                    <i class="fas fa-th me-2"></i>Semua
+                </button>
+                <button class="btn btn-filter" data-filter="pembelajaran">
+                    <i class="fas fa-book me-2"></i>📚 Pembelajaran
+                </button>
+                <button class="btn btn-filter" data-filter="ekstrakurikuler">
+                    <i class="fas fa-running me-2"></i>🎯 Ekstrakurikuler
+                </button>
+                <button class="btn btn-filter" data-filter="prestasi">
+                    <i class="fas fa-trophy me-2"></i>🏆 Prestasi
+                </button>
+                <button class="btn btn-filter" data-filter="fasilitas">
+                    <i class="fas fa-building me-2"></i>🏢 Fasilitas
+                </button>
+                <button class="btn btn-filter" data-filter="kegiatan">
+                    <i class="fas fa-calendar-alt me-2"></i>🎉 Kegiatan
+                </button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="row g-4" id="gallery">
+                <!-- Gallery items will be loaded here dynamically -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-5">
+                <button class="btn btn-outline-primary btn-lg" id="loadMore">
+                    <i class="fas fa-plus me-2"></i>Tampilkan Lebih Banyak
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal untuk preview gambar -->
+    <div class="modal-gallery" id="imageModal">
+        <div class="modal-content-gallery">
+            <span class="close-btn">&times;</span>
+            <img id="modalImage" src="" alt="">
+            <div class="modal-info">
+                <h4 id="modalTitle"></h4>
+                <p id="modalDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>SMKN 4 BOGOR</h5>
+                    <p>Sekolah Menengah Kejuruan Negeri 4 Kota Bogor</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="text-center">
+                <p>&copy; 2024 SMKN 4 BOGOR. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="gallery.js"></script>
+</body>
+</html>
